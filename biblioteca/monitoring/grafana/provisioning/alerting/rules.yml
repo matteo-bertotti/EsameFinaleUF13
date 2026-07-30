@@ -1,0 +1,61 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: biblioteca-alerts
+    folder: Biblioteca
+    interval: 1m
+    rules:
+      - uid: http-500-critical
+        title: "Troppi errori HTTP 500"
+        condition: B
+        data:
+          # A: numero di richieste con status 500 negli ultimi 5 minuti
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(increase(http_server_requests_seconds_count{status="500"}[5m]))
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+          # B: soglia critica, va in stato Firing se A supera 10
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: "-100"
+            model:
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params:
+                      - 10
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    type: last
+                    params: []
+              datasource:
+                type: __expr__
+                uid: "-100"
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: B
+        noDataState: OK
+        execErrState: Error
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Rilevate più di 10 richieste HTTP con stato 500 negli ultimi 5 minuti"
+          description: "Query: sum(increase(http_server_requests_seconds_count{status=\"500\"}[5m])) > 10"
+        isPaused: false

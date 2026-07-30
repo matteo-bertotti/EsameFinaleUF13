@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "biblioteca"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      # host.docker.internal: raggiunge la app che gira sulla macchina host
+      # (in alternativa, se la app è containerizzata con docker-compose, usare "spring-backend:8080")
+      - targets: ["host.docker.internal:8080"]
