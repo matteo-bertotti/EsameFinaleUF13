@@ -20,3 +20,7 @@ L'interfaccia Swagger è disponibile al seguente indirizzo:
 ```
 http://localhost:8080/swagger-ui/index.html
 ```
+
+## Documentazione tecnica (Esame UF13)
+
+- [Task 1 — Standardizzazione delle Risposte e Centralizzazione degli Errori](docs/task1-standardizzazione-risposte.md)
