@@ -10,7 +10,26 @@ services:
     networks:
       - app-network
 
-  # spring-backend:
+  spring-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: biblioteca_backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: mysql-db
+      DB_NAME: biblioteca_db
+      DB_USER: root
+      DB_PASSWORD: root
+    ports:
+      - "8080:8080"
+    volumes:
+      # il file di log rotante (profilo prod) finisce sull'host, non solo nel container
+      - ./logs:/app/logs
+    depends_on:
+      - mysql-db
+    networks:
+      - app-network
 
 networks:
   app-network:

@@ -24,3 +24,4 @@ http://localhost:8080/swagger-ui/index.html
 ## Documentazione tecnica (Esame UF13)
 
 - [Task 1 — Standardizzazione delle Risposte e Centralizzazione degli Errori](docs/task1-standardizzazione-risposte.md)
+- [Task 2 — Containerizzazione Multi-Stage e Isolamento dei Profili](docs/task2-docker-profili.md)
