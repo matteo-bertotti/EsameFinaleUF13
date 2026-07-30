@@ -20,3 +20,7 @@ L'interfaccia Swagger è disponibile al seguente indirizzo:
 ```
 http://localhost:8080/swagger-ui/index.html
 ```
+
+## Documentazione tecnica (Esame UF13)
+
+- [Task 2 — Containerizzazione Multi-Stage e Isolamento dei Profili](docs/task2-docker-profili.md)
