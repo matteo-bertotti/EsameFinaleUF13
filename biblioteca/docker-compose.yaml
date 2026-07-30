@@ -7,6 +7,11 @@ services:
       MYSQL_ROOT_PASSWORD: root
     ports:
       - "3306:3306" # mappa la porta del container alla stessa porta di codespace
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - app-network
 
@@ -27,7 +32,8 @@ services:
       # il file di log rotante (profilo prod) finisce sull'host, non solo nel container
       - ./logs:/app/logs
     depends_on:
-      - mysql-db
+      mysql-db:
+        condition: service_healthy
     networks:
       - app-network
 
