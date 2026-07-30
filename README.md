@@ -20,3 +20,7 @@ L'interfaccia Swagger è disponibile al seguente indirizzo:
 ```
 http://localhost:8080/swagger-ui/index.html
 ```
+
+## Documentazione tecnica (Esame UF13)
+
+- [Task 3 — Monitoraggio Proattivo e Sistemi di Alerting](docs/task3-monitoraggio-alerting.md)
