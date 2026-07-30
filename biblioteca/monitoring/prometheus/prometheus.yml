@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "biblioteca"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      # nome del servizio Docker Compose (Task 2): risolto sulla rete app-network
+      - targets: ["spring-backend:8080"]
